@@ -23,6 +23,8 @@ requirements:
     - pkgconf
   host:
     - hdf5
+    # the h5fc wrapper in HDF5 1.x adds -lz when linking
+    - zlib
     - mpich
   run:
     - hdf5
