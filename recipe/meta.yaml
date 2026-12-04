@@ -18,17 +18,14 @@ requirements:
     - {{ compiler('fortran') }}
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
-    - {{ compiler('cxx') }}
     - make
     # the h5fc wrapper in HDF5 2 calls pkg-config to find the HDF5 flags
     - pkgconf
   host:
     - hdf5
-    - zlib
     - mpich
   run:
     - hdf5
-    - zlib
     - mpich
 
 test:
