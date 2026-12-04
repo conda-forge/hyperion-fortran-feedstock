@@ -1,4 +1,4 @@
-{% set version = "0.9.11" %}
+{% set version = "1.0.0" %}
 
 package:
   name: hyperion-fortran
@@ -7,13 +7,10 @@ package:
 source:
   fn: Hyperion-{{ version }}.tar.gz
   url: https://pypi.org/packages/source/h/hyperion/hyperion-{{ version }}.tar.gz
-  md5: bcbacd463810b9787eb99a2d82cc7224
-  patches:
-    # the h5fc wrapper in HDF5 2 ignores HDF5_FC, which was used to build the MPI binaries
-    - 0001-mpi-compiler-with-hdf5-2-h5fc.patch
+  sha256: 441a688899f2ec4ffabc9c337684584c61a3e69a4747901734600503b7b7ac06
 
 build:
-  number: 6
+  number: 0
   skip: True  # [win]
 
 requirements:
@@ -21,17 +18,16 @@ requirements:
     - {{ compiler('fortran') }}
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
-    - {{ compiler('cxx') }}
     - make
     # the h5fc wrapper in HDF5 2 calls pkg-config to find the HDF5 flags
     - pkgconf
   host:
     - hdf5
+    # the h5fc wrapper in HDF5 1.x adds -lz when linking
     - zlib
     - mpich
   run:
     - hdf5
-    - zlib
     - mpich
 
 test:
